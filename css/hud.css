@@ -1,0 +1,153 @@
+/* Heads Up Display (HUD) Styles */
+
+.hud-panel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-border);
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+    opacity: 0;
+    /* Hidden initially for animation */
+    pointer-events: auto;
+    /* Enable clicks */
+}
+
+.left-panel {
+    left: 2rem;
+    top: 70%;
+    /* Moved down */
+    transform: translateY(-50%);
+    /* Moved to edge per user markup */
+}
+
+.right-panel {
+    right: 2rem;
+    top: 60%;
+    transform: translateY(-50%);
+    /* Moved to edge per user markup */
+}
+
+.panel-header {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+}
+
+/* Control Groups */
+.control-group {
+    margin-bottom: 2rem;
+}
+
+.control-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+/* Buttons */
+.hud-btn {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-ui);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.hud-btn:hover {
+    background: rgba(0, 243, 255, 0.1);
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.hud-btn.active {
+    background: var(--color-primary);
+    color: #000;
+    box-shadow: 0 0 15px var(--color-primary);
+}
+
+.btn-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Color Picker */
+.color-picker {
+    display: flex;
+    gap: 1rem;
+}
+
+.color-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.color-btn:hover {
+    transform: scale(1.1);
+}
+
+.color-btn.active {
+    box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-primary);
+}
+
+/* Specs Panel */
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    font-family: var(--font-display);
+}
+
+.spec-graph {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 100px;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+.graph-bar {
+    width: 15%;
+    background: var(--color-primary);
+    opacity: 0.5;
+    transition: height 0.5s ease;
+}
+
+.action-btn {
+    width: 100%;
+    background: var(--color-primary);
+    color: #000;
+    border: none;
+    padding: 1rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: #fff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}

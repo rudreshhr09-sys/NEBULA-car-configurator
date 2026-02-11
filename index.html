@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEBULA | Future Configurator</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/hud.css">
+    <link rel="stylesheet" href="css/checkout.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Debug Console Style -->
+    <style>
+        #debug-console {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: rgba(0, 0, 0, 0.9);
+            color: #ff0055;
+            font-family: monospace;
+            padding: 10px;
+            overflow-y: auto;
+            z-index: 9999;
+            display: none;
+            /* Hidden by default, shows on error */
+            border-top: 2px solid #ff0055;
+        }
+    </style>
+
+    <!-- Error Catcher -->
+    <script>
+        window.onerror = function (msg, url, line, col, error) {
+            const el = document.getElementById('debug-console');
+            el.style.display = 'block';
+            el.innerHTML += `<div>[ERROR] ${msg} <br><small>${url}:${line}</small></div>`;
+            const loaderText = document.querySelector('.loader-text');
+            if (loaderText) loaderText.innerText = "SYSTEM FAILURE";
+            const loaderBar = document.querySelector('.loader-bar');
+            if (loaderBar) loaderBar.style.backgroundColor = "red";
+        };
+    </script>
+
+    <!-- Import Map for Modules -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <header class="hud-header">
+            <div class="brand">NEBULA <span class="version">v1.0</span></div>
+            <div class="status">SYSTEM: ONLINE</div>
+        </header>
+
+        <div id="loading-screen">
+            <div class="loader-content">
+                <div class="loader-text">INITIALIZING CORE...</div>
+                <div class="loader-bar">
+                    <div class="loader-progress"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEFT PANEL: Part Selection -->
+        <aside class="hud-panel left-panel">
+            <div class="panel-header">CONFIGURATION</div>
+
+            <div class="control-group">
+                <div class="control-label">WHEELS</div>
+                <div class="btn-group">
+                    <button class="hud-btn active" data-type="wheels" data-value="silver">SILVER</button>
+                    <button class="hud-btn" data-type="wheels" data-value="gold">GOLD</button>
+                    <button class="hud-btn" data-type="wheels" data-value="carbon">CARBON</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">EXHAUST SYS</div>
+                <div class="btn-group">
+                    <button class="hud-btn active" data-type="exhaust" data-value="stock">STOCK</button>
+                    <button class="hud-btn" data-type="exhaust" data-value="titanium">TITAN</button>
+                </div>
+            </div>
+
+
+
+            <div class="control-group">
+                <div class="control-label">NANO-PAINT</div>
+                <div class="color-picker">
+                    <div class="color-btn active" data-color="liquid_silver"
+                        style="background: linear-gradient(135deg, #e0e0e0, #999);"></div>
+                    <div class="color-btn" data-color="frozen_blue"
+                        style="background: linear-gradient(135deg, #aaccff, #6688aa);"></div>
+                    <div class="color-btn" data-color="satin_olive"
+                        style="background: linear-gradient(135deg, #889977, #556644); border: 1px solid #333;">
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT PANEL: Specs & Price -->
+        <aside class="hud-panel right-panel">
+            <div class="panel-header">SPECS</div>
+
+            <div class="spec-row">
+                <span>EST. VALUE</span>
+                <span id="price-display">1,500,000 CR</span>
+            </div>
+
+            <div class="spec-graph">
+                <div class="graph-bar" style="height: 60%"></div>
+                <div class="graph-bar" style="height: 80%"></div>
+                <div class="graph-bar" style="height: 40%"></div>
+                <div class="graph-bar" style="height: 90%"></div>
+                <div class="graph-bar" style="height: 70%"></div>
+            </div>
+
+            <button class="action-btn" id="btn-checkout">INITIATE ORDER</button>
+        </aside>
+
+        <!-- CHECKOUT MODAL -->
+        <div id="checkout-modal" class="modal-backdrop">
+            <div class="modal-content">
+                <div class="modal-header">CONFIRM REQUISITION</div>
+
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>MODEL</span>
+                        <span class="highlight">NEBULA X-1</span>
+                    </div>
+                    <div class="summary-row">
+                        <div class="summary-row">
+                            <span>MODEL</span>
+                            <span class="highlight">NEBULA X-1</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>WHEELS</span>
+                            <div style="text-align: right;">
+                                <span id="summary-wheels" class="highlight">SILVER</span><br>
+                                <small id="price-wheels" style="color: #666;">+0 CR</small>
+                            </div>
+                        </div>
+                        <div class="summary-row">
+                            <span>NANO-COAT</span>
+                            <div style="text-align: right;">
+                                <span id="summary-color" class="highlight">NEON CYAN</span><br>
+                                <small id="price-color" style="color: #666;">+0 CR</small>
+                            </div>
+                        </div>
+                        <div class="summary-row">
+                            <span>EXHAUST</span>
+                            <div style="text-align: right;">
+                                <span id="summary-exhaust" class="highlight">STOCK</span><br>
+                                <small id="price-exhaust" style="color: #666;">+0 CR</small>
+                            </div>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total">
+                            <span>TOTAL</span>
+                            <span id="summary-total" class="highlight">1,500,000 CR</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="hud-btn" id="btn-cancel">ABORT</button>
+                        <button class="action-btn full-width" id="btn-confirm">AUTHORIZE PAYMENT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GSAP for UI Animations -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+
+
+
+        <!-- Main Application -->
+        <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
